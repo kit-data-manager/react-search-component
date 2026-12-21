@@ -16,7 +16,7 @@ export function PlaceholderResultView(props: ResultViewProps) {
                         Show raw result
                     </Button>
                 </DialogTrigger>
-                <DialogContent className="rfs:max-h-full rfs:max-w-[1000px] rfs:overflow-y-auto">
+                <DialogContent className="rfs:max-h-[calc(100%-40px)] rfs:max-w-[1000px] rfs:overflow-y-auto">
                     <ObjectRender data={props.result} />
                 </DialogContent>
             </Dialog>

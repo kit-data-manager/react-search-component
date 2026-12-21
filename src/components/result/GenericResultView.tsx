@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from "react"
+import { use, useCallback, useEffect, useMemo, useState } from "react"
 import { RelationsGraphContext } from "@/components/graph/RelationsGraphContext"
 import { ReactSearchComponentContext } from "@/components/ReactSearchComponentContext"
 import { useStore } from "zustand"
@@ -133,8 +133,8 @@ export function GenericResultView({
     showOpenInFairDoScope = true,
     showInspectFDO = true
 }: GenericResultViewProps) {
-    const { openOrAddToRelationsGraph } = useContext(RelationsGraphContext)
-    const { searchTerm, searchFor, config } = useContext(ReactSearchComponentContext)
+    const { openOrAddToRelationsGraph } = use(RelationsGraphContext)
+    const { searchTerm, searchFor, config } = use(ReactSearchComponentContext)
     const addToResultCache = useStore(resultCache, (s) => s.set)
     const [loadingRelatedItems, setLoadingRelatedItems] = useState(false)
     const [showInspectDialog, setShowInspectDialog] = useState(false)

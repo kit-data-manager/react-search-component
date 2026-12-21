@@ -3,6 +3,8 @@ import {
     Background,
     BackgroundVariant,
     ColorMode,
+    ControlButton,
+    Controls,
     NodeProps,
     NodeTypes,
     ReactFlow,
@@ -90,13 +92,13 @@ export function RelationsGraph(props: {
             nodeTypes={nodeTypes}
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
-            proOptions={{ hideAttribution: true }}
             forceColorMode={colorMode}
             nodesDraggable={false}
             nodesConnectable={false}
             edgesFocusable={false}
         >
             <Background color="hsl(var(--rfs-border))" variant={BackgroundVariant.Lines} />
+            <Controls className="rfs:text-foreground rfs:[&_button]:bg-background rfs:[&_button]:border-border" />
         </ReactFlow>
     )
 }
