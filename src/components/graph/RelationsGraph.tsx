@@ -3,8 +3,6 @@ import {
     Background,
     BackgroundVariant,
     ColorMode,
-    Controls,
-    MiniMap,
     NodeProps,
     NodeTypes,
     ReactFlow,
@@ -28,11 +26,9 @@ export function RelationsGraph(props: {
     nodes: GraphNode[]
     options?: RelationsGraphOptions
     resultView: ComponentType<ResultViewProps>
-    /** @deprecated This property is deprecated and will be removed in the future. Dark mode is automatically enabled when any parent element has the `dark` class. */
-    dark?: boolean
     nodeTypes?: NodeTypes
 }) {
-    const [colorMode, setColorMode] = useState<ColorMode>(props.dark ? "dark" : "light")
+    const [colorMode, setColorMode] = useState<ColorMode>("light")
 
     useEffect(() => {
         const dark = document.querySelector("html")?.classList.contains("dark")
@@ -95,14 +91,12 @@ export function RelationsGraph(props: {
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
             proOptions={{ hideAttribution: true }}
-            colorMode={colorMode}
+            forceColorMode={colorMode}
             nodesDraggable={false}
             nodesConnectable={false}
             edgesFocusable={false}
         >
             <Background color="hsl(var(--rfs-border))" variant={BackgroundVariant.Lines} />
-            <Controls />
-            <MiniMap zoomable pannable position={"top-left"} />
         </ReactFlow>
     )
 }

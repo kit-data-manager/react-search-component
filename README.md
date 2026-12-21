@@ -73,6 +73,8 @@ Feedback and issue reports are welcome, simply [create an issue](https://github.
 
 ### Development
 
+Node.js 22 is the minimum required version
+
 Install dependencies with
 
 ```bash

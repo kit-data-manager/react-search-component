@@ -2,7 +2,7 @@ import { ReactSearchComponentContext } from "@/components/ReactSearchComponentCo
 import { RelationsGraph } from "@/components/graph/RelationsGraph"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden"
-import { ComponentType, useCallback, useContext } from "react"
+import { ComponentType, use, useCallback } from "react"
 import { ResultViewProps } from "@elastic/react-search-ui-views"
 import { GraphNode } from "@/components/graph/GraphNode"
 import { RelationsGraphOptions } from "@/components/graph/RelationsGraphOptions"
@@ -16,7 +16,6 @@ export function RelationsGraphModal({
     nodes,
     resultView,
     options,
-    dark,
     nodeTypes
 }: {
     isOpen: boolean
@@ -24,11 +23,9 @@ export function RelationsGraphModal({
     nodes: GraphNode[]
     options?: RelationsGraphOptions
     resultView: ComponentType<ResultViewProps>
-    /** @deprecated This property is deprecated and will be removed in the future. Dark mode is automatically enabled when any parent element has the `dark` class. */
-    dark?: boolean
     nodeTypes?: NodeTypes
 }) {
-    const searchContext = useContext(ReactSearchComponentContext)
+    const searchContext = use(ReactSearchComponentContext)
 
     const localSearchFor = useCallback(
         (query: string) => {
@@ -45,7 +42,7 @@ export function RelationsGraphModal({
                     <DialogTitle>Relationship graph</DialogTitle>
                 </VisuallyHidden.Root>
 
-                <ReactSearchComponentContext.Provider
+                <ReactSearchComponentContext
                     value={{
                         searchFor: localSearchFor,
                         searchTerm: searchContext.searchTerm,
@@ -53,8 +50,8 @@ export function RelationsGraphModal({
                         config: searchContext.config
                     }}
                 >
-                    <RelationsGraph nodes={nodes} resultView={resultView} options={options} dark={dark} nodeTypes={nodeTypes} />
-                </ReactSearchComponentContext.Provider>
+                    <RelationsGraph nodes={nodes} resultView={resultView} options={options} nodeTypes={nodeTypes} />
+                </ReactSearchComponentContext>
 
                 <div className="rfs:absolute rfs:right-4 rfs:top-4">
                     <Button variant="outline" onClick={() => onOpenChange(false)}>

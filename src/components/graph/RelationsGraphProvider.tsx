@@ -62,7 +62,7 @@ export function RelationsGraphProvider(
     }, [onRelationsGraphOpenChange])
 
     return (
-        <RelationsGraphContext.Provider value={{ openRelationsGraph, closeRelationsGraph, openOrAddToRelationsGraph }}>
+        <RelationsGraphContext value={{ openRelationsGraph, closeRelationsGraph, openOrAddToRelationsGraph }}>
             <ReactFlowProvider>
                 <RelationsGraphModal
                     nodes={state.nodes}
@@ -70,12 +70,11 @@ export function RelationsGraphProvider(
                     onOpenChange={onRelationsGraphOpenChange}
                     resultView={props.resultView}
                     options={state.options}
-                    dark={props.dark}
                     nodeTypes={props.nodeTypes}
                 />
 
                 {props.children}
             </ReactFlowProvider>
-        </RelationsGraphContext.Provider>
+        </RelationsGraphContext>
     )
 }
