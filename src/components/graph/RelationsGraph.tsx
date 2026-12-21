@@ -2,8 +2,6 @@ import { GraphUtils } from "@/components/graph/GraphUtils"
 import {
     Background,
     BackgroundVariant,
-    ColorMode,
-    ControlButton,
     Controls,
     NodeProps,
     NodeTypes,
@@ -14,7 +12,7 @@ import {
     useReactFlow,
     useUpdateNodeInternals
 } from "@xyflow/react"
-import { ComponentType, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { ComponentType, useCallback, useEffect, useMemo, useRef } from "react"
 import "@xyflow/react/dist/style.css"
 import { ResultViewWrapper } from "@/components/graph/ResultViewWrapper"
 import { ResultViewProps } from "@elastic/react-search-ui-views"
@@ -30,14 +28,6 @@ export function RelationsGraph(props: {
     resultView: ComponentType<ResultViewProps>
     nodeTypes?: NodeTypes
 }) {
-    const [colorMode, setColorMode] = useState<ColorMode>("light")
-
-    useEffect(() => {
-        const dark = document.querySelector("html")?.classList.contains("dark")
-        if (dark === true) setColorMode("dark")
-        else setColorMode("light")
-    }, [])
-
     const { initialEdges, initialNodes } = useMemo(() => {
         return GraphUtils.buildGraphFromNodes(props.nodes)
     }, [props.nodes])
@@ -74,14 +64,14 @@ export function RelationsGraph(props: {
         })
     }, [nodes, edges, setNodes, setEdges, fitView, props.options?.focusedNodes, updateNodeInternals])
 
-    const onLayoutDebounced = useRef(onLayout)
+    const onLayoutDebouncedRef = useRef(onLayout)
     useEffect(() => {
-        onLayoutDebounced.current = onLayout
+        onLayoutDebouncedRef.current = onLayout
     }, [onLayout])
 
     useEffect(() => {
         if (nodesInitialized) {
-            onLayoutDebounced.current()
+            onLayoutDebouncedRef.current()
         }
     }, [nodesInitialized])
 
@@ -92,7 +82,6 @@ export function RelationsGraph(props: {
             nodeTypes={nodeTypes}
             onNodesChange={onNodesChange}
             onEdgesChange={onEdgesChange}
-            forceColorMode={colorMode}
             nodesDraggable={false}
             nodesConnectable={false}
             edgesFocusable={false}

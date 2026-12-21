@@ -11,7 +11,7 @@ import { ErrorView } from "@/components/search/ErrorView"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SearchConfigBuilder } from "@/lib/config/SearchConfigBuilder"
 import { ErrorBoundary, Facet, Paging, PagingInfo, Results, ResultsPerPage, SearchBox, SearchProvider, WithSearch } from "@elastic/react-search-ui"
-import { Layout, ResultViewProps } from "@elastic/react-search-ui-views"
+import { InputViewProps, Layout, ResultViewProps } from "@elastic/react-search-ui-views"
 import { LoaderCircle } from "lucide-react"
 import { ComponentType, useCallback, useMemo } from "react"
 import "../index.css"
@@ -20,10 +20,9 @@ import { TooltipProvider } from "./ui/tooltip"
 import { DefaultSorting } from "@/components/search/DefaultSorting"
 import { NodeTypes } from "@xyflow/react"
 import { ResultViewSelector } from "@/components/result/ResultViewSelector"
-import { useAutoDarkMode } from "@/lib/hooks"
 
 /**
- * All-in-one component for rendering an elastic search UI based on the provided configuration. Includes
+ * All-in-one component for rendering an Elasticsearch UI based on the provided configuration. Includes
  * an interactive graph of related records. Pass in a config object ({@link SearchConfig}) to configure the search.
  *
  * #### ⚠️ Warning
@@ -32,7 +31,7 @@ import { useAutoDarkMode } from "@/lib/hooks"
  *
  *
  * #### 🖌️ Customization
- * You can customize the default behaviour by overriding the default result view (resultView) or the views of the facet
+ * You can customize the default behavior by overriding the default result view (resultView) or the views of the facet
  * options (facetOptionView).
  *
  * You can also specify your own graph nodes to dynamically render any relationships between objects. ([Package Docs](https://reactflow.dev/learn/customization/custom-nodes))
@@ -42,8 +41,8 @@ export function ReactSearchComponent({
     resultView,
     resultViewPerIndex,
     facetOptionView,
-    dark,
-    graphNodeTypes
+    graphNodeTypes,
+    clickTyAISearch
 }: {
     /**
      * Make sure the config is either memoized or constant (defined outside any components)
@@ -88,13 +87,11 @@ export function ReactSearchComponent({
     graphNodeTypes?: NodeTypes
 
     /**
-     * Setting this to true will add the `dark` class to the root element of the document (typically `<html/>`). This will enable dark mode.
-     * @deprecated This property is deprecated and will be removed in the future. Dark mode is automatically enabled when any parent element has the `dark` class.
+     * Pass a function here to show the "Try AI Search" button. When the user clicks that button, this function is
+     * called with the current search term as the first argument.
      */
-    dark?: boolean
+    clickTyAISearch?: (searchTerm: string) => void
 }) {
-    useAutoDarkMode(dark)
-
     const config = useMemo(() => {
         return new SearchConfigBuilder(rawConfig)
     }, [rawConfig])
@@ -114,11 +111,18 @@ export function ReactSearchComponent({
         [resultView, resultViewPerIndex]
     )
 
+    const innerSearchBox = useCallback(
+        (props: InputViewProps) => {
+            return <DefaultSearchBox {...props} clickTryAISearch={clickTyAISearch} />
+        },
+        [clickTyAISearch]
+    )
+
     return (
         <SearchProvider config={elasticConfig}>
             <ReactSearchComponentContextProvider config={rawConfig}>
                 <TooltipProvider>
-                    <RelationsGraphProvider resultView={actualResultView} dark={dark} nodeTypes={graphNodeTypes}>
+                    <RelationsGraphProvider resultView={actualResultView} nodeTypes={graphNodeTypes}>
                         <WithSearch
                             mapContextToProps={({ wasSearched, isLoading }: SearchContextState) => ({
                                 wasSearched,
@@ -143,7 +147,7 @@ export function ReactSearchComponent({
                                                     autocompleteSuggestions
                                                     debounceLength={300}
                                                     searchAsYouType
-                                                    inputView={DefaultSearchBox}
+                                                    inputView={innerSearchBox}
                                                 />
                                             }
                                             sideContent={
@@ -201,7 +205,7 @@ export function ReactSearchComponent({
                                                                             value={`${props.value}`}
                                                                             onValueChange={(v) => props.onChange(Number.parseInt(v))}
                                                                         >
-                                                                            <SelectTrigger className="rfs:w-[80px]">
+                                                                            <SelectTrigger className="rfs:w-20">
                                                                                 <SelectValue />
                                                                             </SelectTrigger>
                                                                             <SelectContent>
